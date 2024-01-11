@@ -5,7 +5,7 @@ BASE PATH
 : /
 
 ## Description
-This project consists of a REST API for the administration of reservations for vacation villas and apartments of the Miguel Cifre SA group. The documentation specifies how to interact with the API located in the domain `api.bookingmc.com`. The API only listens for HTTPS requests on port 443. Each endpoint details the attributes necessary to make the request to the API. 
+This project consists of a REST API for the administration of reservations for vacation villas and apartments of the Miguel Cifre SA group. The documentation specifies how to interact with the system. The API only listens for HTTPS requests on port 443. Each endpoint details the attributes necessary to make the request to the API. 
 
 ## Example usage
 
