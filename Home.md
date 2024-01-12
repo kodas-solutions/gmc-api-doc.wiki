@@ -1,11 +1,13 @@
-
 # GMC API Documentation
+
+URL
+: api.bookingmc.com
 
 BASE PATH
 : /
 
 ## Description
-This project consists of a REST API for the administration of reservations for vacation villas and apartments of the Miguel Cifre SA group. The documentation specifies how to interact with the system. The API only listens for HTTPS requests on port 443. Each endpoint details the attributes necessary to make the request to the API. 
+This project consists of a REST API for the administration of reservations for vacation villas and apartments of the Miguel Cifre SA group. The documentation specifies how to interact with the API located in the domain `api.bookingmc.com`. The API only listens for HTTPS requests on port 443. Each endpoint details the attributes necessary to make the request to the API. 
 
 ## Example usage
 
@@ -1891,7 +1893,16 @@ This endpoint is responsible for returning all the villa services that are assoc
 
 ##### Response body:
 ```json
-[]
+[
+  {
+    "id": 0,
+    "name": "Example villa service name",
+    "description": "Example villa service description",
+    "active": true,
+    "price": 0.0,
+    "type_of_service": "daily"
+  }
+]
 ```
 ___
 
@@ -2005,7 +2016,21 @@ This endpoint is responsible for returning all villas that are associated with a
 
 ##### Response body:
 ```json
-[]
+[
+  {
+    "id": 0,
+    "active": true,
+    "name": "Example villa name",
+    "short_description": "Example villa short description...",
+    "sleeps": 4,
+    "rooms": 2,
+    "bathrooms": 1,
+    "toilets": 0,
+    "location": "Example location",
+    "villa_contract_type": "comisionista",
+    "min_price": 0.0
+  }
+]
 ```
 ___
 
@@ -2036,13 +2061,19 @@ This endpoint is responsible for returning all villa features that are associate
 
 ##### Response body:
 ```json
-[]
+[
+  {
+    "id": 0,
+    "name": "Example name of a villa feature",
+    "description": "Example description "
+  }
+]
 ```
 ___
 
 ### /villa-service-to-reservation-binder
 ##### Description:
-
+This endpoint aims to link villa services to reservations with the http POST method, edit them with PUT or unlink them with DELETE. These services increase the price of the reservation.
 
 ##### Method:
 > POST
@@ -2113,6 +2144,7 @@ ___
 
 ##### Request body:
 *none*
+
 ---
 
 ##### Response code: 
