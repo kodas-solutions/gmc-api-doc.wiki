@@ -1,8 +1,5 @@
 # GMC API Documentation
 
-URL
-: api.bookingmc.com
-
 BASE PATH
 : /
 
@@ -41,8 +38,6 @@ The response should be:
 - [/villa/location/id](#villalocationid)
 - [/villa/region](#villaregion)
 - [/villa/region/id](#villaregionid)
-- [/villa/service](#villaservice)
-- [/villa/service/id](#villaserviceid)
 - [/villa/maintenance](#villamaintenance)
 - [/villa/maintenance/id](#villamaintenanceid)
 - [/villa/feature](#villafeature)
@@ -65,12 +60,10 @@ The response should be:
 6. [Relation endpoints](#relation-endpoints)
 - [/salerule-from-villa](#salerule-from-villa)
 - [/villa-from-salerule](#villa-from-salerule)
-- [/villa-service-from-reservation](#villa-service-from-reservation)
 - [/villa-proxy-from-maintenance](#villa-proxy-from-maintenance)
 - [/maintenance-from-villa](#maintenance-from-villa)
 - [/villa-proxy-from-villa-feature](#villa-proxy-from-villa-feature)
 - [/villa-feature-from-villa](#villa-feature-from-villa)
-- [/villa-service-to-reservation-binder](#villa-service-to-reservation-binder)
 
 ## Description of the objects
 ### Villa object
@@ -96,9 +89,6 @@ The town location represents the city or town to which the town belongs.
 
 ### Villa Region object
 The region of the town represents the autonomous community or island in which a villa is located, a region also contains the reference to the country where it is located.
-
-### Villa Service object
-A villa service is a service that can be offered for a stay in the villa, it has an extra cost when booking.
 
 ### Villa Maintenance object
 Villa maintenance is the maintenance services that a villa can have in terms of cleaning, gardening, etc.
@@ -168,6 +158,9 @@ ___
 ##### Description:
 This endpoint is used to generate an access token that does not expire. It is intended to be used by other programs or APIs.
 
+> [!WARNING]
+> Api keys never exipire, it is important to secure it properly.
+
 ##### Method:
 > GET
 
@@ -183,7 +176,6 @@ This endpoint is used to generate an access token that does not expire. It is in
 *none*
 
 ---
-
 ##### Response code: 
 200
 
@@ -733,82 +725,6 @@ This endpoint individually returns a region.
   "name": "Example region",
   "country": "Example country"
 }
-```
-___
-
-### /villa/service
-##### Description:
-This endpoint returns an array of the possible services that can be provided in a villa.
-
-##### Method:
-> GET
-
-##### Headers:
-| Key | Value |
-|-----|-------|
-|Authorization|example_token|
-
-##### URL Params:
-*none*
-
-##### Request body:
-*none*
-
----
-
-##### Response code: 
-200
-
-##### Response body:
-```json
-[
-  {
-    "id": 0,
-    "name": "Example service",
-    "description": "Exmple description",
-    "active": true,
-    "price": 100,
-    "type_of_service": "weekly"
-  },
-]
-```
-___
-
-### /villa/service/`id`
-##### Description:
-This endpoint returns each villa service individually.
-
-##### Method:
-> GET
-
-##### Headers:
-| Key | Value |
-|-----|-------|
-|Authorization|example_token|
-
-##### URL Params:
-*none*
-
-##### Request body:
-*none*
-
----
-
-##### Response code: 
-200
-
-##### Response body:
-```json
-[
-  {
-    "id": 0,
-    "name": "Example service",
-    "description": "Exmple description",
-    "active": true,
-    "price": 10,
-    "type_of_service": "daily"
-  },
-]
 ```
 ___
 
@@ -2070,89 +1986,3 @@ This endpoint is responsible for returning all villa features that are associate
 ]
 ```
 ___
-
-### /villa-service-to-reservation-binder
-##### Description:
-This endpoint aims to link villa services to reservations with the http POST method, edit them with PUT or unlink them with DELETE. These services increase the price of the reservation.
-
-##### Method:
-> POST
-
-##### Headers:
-| Key | Value |
-|-----|-------|
-|Authorization|example_token|
-
-##### URL Params:
-| Key | Value |
-|-----|-------|
-
-##### Request body:
-```json
-{}
-```
-
----
-
-##### Response code: 
-200
-
-##### Response body:
-```json
-{}
-```
-
-##### Method:
-> PUT
-
-##### Headers:
-| Key | Value |
-|-----|-------|
-|Authorization|example_token|
-
-##### URL Params:
-| Key | Value |
-|-----|-------|
-
-
-##### Request body:
-```json
-{}
-```
----
-
-##### Response code: 
-201
-
-##### Response body:
-```json
-{}
-```
-
-##### Method:
-> DELETE
-
-##### Headers:
-| Key | Value |
-|-----|-------|
-|Authorization|example_token|
-
-##### URL Params:
-| Key | Value |
-|-----|-------|
-
-
-##### Request body:
-*none*
-
----
-
-##### Response code: 
-201
-
-##### Response body:
-```json
-{}
-```
-___
-
