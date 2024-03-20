@@ -43,21 +43,23 @@ The response should be:
 - [/villa/feature](#villafeature)
 - [/villa/feature/id](#villafeatureid)
 - [/villa/ical/id](#villaicalid)
-3. [Reservation endpoints](#reservation-endpoints)
+3. [Availability endpoints](#availability-endpoints)
+- [/availability](#availability)
+4. [Reservation endpoints](#reservation-endpoints)
 - [/reservation](#reservation)
 - [/reservation/id](#reservationid)
 - [/reservation/status](#reservationstatus)
 - [/reservation/status/id](#reservationstatusid)
 - [/reservation/price](#reservationprice)
-4. [Guest endpoints](#guest-endpoints)
+5. [Guest endpoints](#guest-endpoints)
 - [/guest](#guest)
 - [/guest/id](#guestid)
-5. [Salerule endpoints](#salerule-endpoints)
+6. [Salerule endpoints](#salerule-endpoints)
 - [/salerule](#salerule)
 - [/salerule/id](#saleruleid)
 - [/salerule/season](#saleruleseason)
 - [/salerule/season/id](#saleruleseasonid)
-6. [Relation endpoints](#relation-endpoints)
+7. [Relation endpoints](#relation-endpoints)
 - [/salerule-from-villa](#salerule-from-villa)
 - [/villa-from-salerule](#villa-from-salerule)
 - [/villa-proxy-from-maintenance](#villa-proxy-from-maintenance)
@@ -890,6 +892,51 @@ This endpoint returns an `.ics` file for calendars with the current reservations
 
 > It returns a `.ics` file
 ___
+
+## Availability endpoint
+### /availability
+##### Description:
+This endpoint is responsible for listing the periods where a villa is not available. Each period can have a reservation_id different from 0 if the reservation belongs to the user who sent the request, being a direct correlation between the blocking period and the reservation. The status_id attribute tells us the status of that blocking period, with 3 being a confirmed reservation. More information about the statuses in the /reservation/status endpoint
+
+##### Method:
+> GET
+
+##### Headers:
+| Key | Value |
+|-----|-------|
+|Authorization|example_token|
+
+##### URL Params:
+| Key | Value |
+|-----|-------|
+|villa *(optional)*|villa_id *(integer)*|
+|start *(optional)*|start_date_filter *(YYYY-MM-DD)*|
+|end *(optional)*|end_date_filter *(YYYY-MM-DD)*|
+
+##### Request body:
+*none*
+
+---
+
+##### Response code: 
+200
+
+##### Response body:
+```json
+[
+  {
+    "reservation_id": 0,
+    "agency_id": 0,
+    "villa_id": 87,
+    "bg_color": "#fbff1a",
+    "guest_surname": "",
+    "reserved_from": "2014-03-22",
+    "reserved_until": "2014-03-29",
+    "status_id": 3,
+    "guest_type": "CUSTOMER"
+  },
+]
+```
 
 ## Reservation endpoints
 ### /reservation
