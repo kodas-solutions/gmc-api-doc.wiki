@@ -1046,7 +1046,8 @@ This endpoint is responsible for listing reservations based on specified paramet
   "portal_from": "www.example.com",
   "status_id": 0,
   "villa_id": 0,
-  "subscribe_newsletter": false
+  "subscribe_newsletter": false,
+  "booking_code": "123456789-0"
 }
 ```
 ---
@@ -1067,6 +1068,7 @@ This endpoint is responsible for listing reservations based on specified paramet
   "guests_adults": 1,
   "guests_children": 0,
   "localizator": "XXXXXX",
+  "booking_code": "123456789-0",
   "agency_reference": "Example reference",
   "contract_id": "",
   "booking_date": "0000-00-00",
